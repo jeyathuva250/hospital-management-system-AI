@@ -11,6 +11,11 @@ import PatientDashboard from './pages/PatientDashboard'
 import AdminDashboard from './pages/AdminDashboard'
 import DoctorDashboard from './pages/DoctorDashboard'
 import Patients from './pages/Patients'
+import PatientRegistration from './pages/PatientRegistration'
+import PatientList from './pages/PatientList'
+import PatientProfile from './pages/PatientProfile'
+import PatientUpdate from './pages/PatientUpdate'
+import PatientDelete from './pages/PatientDelete'
 import Doctors from './pages/Doctors'
 import Departments from './pages/Departments'
 import Appointments from './pages/Appointments'
@@ -80,7 +85,39 @@ function App() {
           path="patients" 
           element={
             <ProtectedRoute allowedRoles={['ROLE_ADMIN', 'ROLE_RECEPTIONIST', 'ROLE_DOCTOR']}>
-              <Patients />
+              <PatientList />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="patient-registration" 
+          element={
+            <ProtectedRoute allowedRoles={['ROLE_ADMIN', 'ROLE_RECEPTIONIST']}>
+              <PatientRegistration />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="patients/:id" 
+          element={
+            <ProtectedRoute allowedRoles={['ROLE_ADMIN', 'ROLE_RECEPTIONIST', 'ROLE_DOCTOR']}>
+              <PatientProfile />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="patients/:id/edit" 
+          element={
+            <ProtectedRoute allowedRoles={['ROLE_ADMIN', 'ROLE_RECEPTIONIST']}>
+              <PatientUpdate />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="patients/:id/delete" 
+          element={
+            <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+              <PatientDelete />
             </ProtectedRoute>
           } 
         />
