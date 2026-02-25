@@ -47,7 +47,8 @@ const getMenuItemsByRole = (role) => {
   const roleBasedItems = {
     'ROLE_ADMIN': [
       { text: 'Admin Dashboard', icon: <AdminPanelSettings />, path: '/admin-dashboard' },
-      { text: 'Patients', icon: <People />, path: '/patients' },
+      { text: 'Patient Management', icon: <People />, path: '/patients' },
+      { text: 'Patient Registration', icon: <Person />, path: '/patient-registration' },
       { text: 'Doctors', icon: <MedicalServices />, path: '/doctors' },
       { text: 'Departments', icon: <Business />, path: '/departments' },
       { text: 'Appointments', icon: <Event />, path: '/appointments' },
@@ -68,7 +69,8 @@ const getMenuItemsByRole = (role) => {
     ],
     'ROLE_RECEPTIONIST': [
       { text: 'Dashboard', icon: <Dashboard />, path: '/dashboard' },
-      { text: 'Patients', icon: <People />, path: '/patients' },
+      { text: 'Patient Management', icon: <People />, path: '/patients' },
+      { text: 'Patient Registration', icon: <Person />, path: '/patient-registration' },
       { text: 'Doctors', icon: <MedicalServices />, path: '/doctors' },
       { text: 'Departments', icon: <Business />, path: '/departments' },
       { text: 'Appointments', icon: <Event />, path: '/appointments' },
